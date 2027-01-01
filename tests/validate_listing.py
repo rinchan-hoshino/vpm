@@ -132,6 +132,20 @@ def main() -> None:
     assert BOOTH_URL in app
     assert "@media (max-width: 720px)" in styles
 
+    # Trilingual action button dictionary completeness checks
+    expected_button_i18n = {
+        "ja": ("VCC / ALCOM に追加", "URL をコピー", "コピーしました"),
+        "en": ("Add to VCC / ALCOM", "Copy URL", "Copied"),
+        "zh": ("添加到 VCC / ALCOM", "复制 URL", "已复制"),
+    }
+    for lang, (add_label, copy_label, copied_label) in expected_button_i18n.items():
+        block_match = re.search(rf"\b{lang}:\s*\{{(.*?)\n\s*\}},", app, re.DOTALL)
+        assert block_match, f"Missing I18N block for {lang!r} in Website/app.js"
+        block = block_match.group(1)
+        assert f'addToVcc: "{add_label}"' in block, f"Missing/unlocalized addToVcc for {lang!r}"
+        assert f'copyUrl: "{copy_label}"' in block, f"Missing/unlocalized copyUrl for {lang!r}"
+        assert f'copied: "{copied_label}"' in block, f"Missing/unlocalized copied for {lang!r}"
+
     # Forbidden legacy / personal ID / third-party brand references check across repository
     for path in ROOT.rglob("*"):
         if path.is_file() and ".git" not in path.parts:

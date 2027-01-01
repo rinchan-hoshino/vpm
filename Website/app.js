@@ -7,8 +7,8 @@ const I18N = {
   ja: {
     pageTitle: "K-Lab VPM — VRChat アバター向けエディター拡張リポジトリ",
     heroSubtitle: "VRChat アバター向けエディター拡張リポジトリ（VCC / ALCOM 対応）",
-    addToVcc: "Add to VCC / ALCOM",
-    copyUrl: "Copy URL",
+    addToVcc: "VCC / ALCOM に追加",
+    copyUrl: "URL をコピー",
     copied: "コピーしました",
     packagesHeading: "パッケージ",
     loadingPackages: "パッケージ一覧を読み込み中...",
@@ -33,8 +33,8 @@ const I18N = {
   zh: {
     pageTitle: "K-Lab VPM — VRChat 模型编辑器工具源",
     heroSubtitle: "VRChat 模型编辑器工具源（支持 VCC 与 ALCOM）",
-    addToVcc: "Add to VCC / ALCOM",
-    copyUrl: "Copy URL",
+    addToVcc: "添加到 VCC / ALCOM",
+    copyUrl: "复制 URL",
     copied: "已复制",
     packagesHeading: "工具包",
     loadingPackages: "正在加载工具包列表...",
