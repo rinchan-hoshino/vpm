@@ -1,0 +1,16 @@
+<svg
+  width="64"
+  height="64"
+  viewBox="0 0 64 64"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M 23.73 5.25 A 28 28 0 1 0 58.75 40.27 A 26 26 0 0 1 23.73 5.25 Z"
+    fill="#DB2777"
+  />
+  <!-- Balanced Bauhaus crescent (R28/R26, 23px belly) + 5-cell cross star on 45-deg symmetry axis (5x 4x4px cells, single 4-connected seam-free path) -->
+  <path
+    d="M 14 42 H 18 V 38 H 22 V 42 H 26 V 46 H 22 V 50 H 18 V 46 H 14 Z"
+    fill="#FFFFFF"
+  />
+</svg>
