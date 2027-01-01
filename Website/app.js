@@ -2,6 +2,7 @@ const LISTING_URL = "https://vpm.k-neco.com/index.json";
 const BOOTH_ITEM_URL = "https://the-cattail.booth.pm/items/8783972";
 const GITHUB_PACKAGE_URL = "https://github.com/rinchan-hoshino/afk-motion-patcher";
 const LANG_STORAGE_KEY = "k-neco-vpm-lang";
+const THEME_STORAGE_KEY = "k-neco-vpm-theme";
 
 const I18N = {
   ja: {
@@ -27,6 +28,8 @@ const I18N = {
     btnGithub: "GitHub ソース",
     btnBooth: "BOOTH ページ",
     btnDownload: ".zip をダウンロード",
+    themeToLight: "ライトテーマに切り替え",
+    themeToDark: "ダークテーマに切り替え",
     pkgDescOverride: {
       "com.the-cattail.afk-motion-patcher":
         "GoGoLoco や既存ダンスを壊さず、別アバターの AFK モーション（導入・待機・復帰）を非破壊で移植・微調整できる NDMF エディター拡張です。",
@@ -55,6 +58,8 @@ const I18N = {
     btnGithub: "GitHub Source",
     btnBooth: "BOOTH Page",
     btnDownload: "Download .zip",
+    themeToLight: "Switch to light theme",
+    themeToDark: "Switch to dark theme",
     pkgDescOverride: {
       "com.the-cattail.afk-motion-patcher":
         "Port another VRChat avatar's AFK pose (Intro / Loop / Outro) onto your avatar non-destructively via NDMF without breaking GoGoLoco or existing Action layers.",
@@ -83,6 +88,8 @@ const I18N = {
     btnGithub: "GitHub 源码",
     btnBooth: "BOOTH 页面",
     btnDownload: "下载 .zip",
+    themeToLight: "切换为浅色主题",
+    themeToDark: "切换为深色主题",
     pkgDescOverride: {
       "com.the-cattail.afk-motion-patcher":
         "在不破坏原有 GoGoLoco 与自定义动作的前提下，将其他 VRChat 模型的整套 AFK 待机动作非破坏移植到当前模型，并提供耳尾、宽袖防穿模与实时对比预览调校。",
@@ -96,6 +103,7 @@ const DEP_LABELS = {
 };
 
 let currentLang = "ja";
+let currentTheme = "dark";
 let cachedListing = null;
 let copyResetTimer = null;
 
@@ -121,6 +129,50 @@ function detectInitialLang() {
     if (code.startsWith("en")) return "en";
   }
   return "en";
+}
+
+function detectInitialTheme() {
+  const attr = document.documentElement.getAttribute("data-cf-mode");
+  if (attr === "light" || attr === "dark") return attr;
+
+  const paramTheme = new URLSearchParams(window.location.search).get("theme");
+  if (paramTheme === "light" || paramTheme === "dark") return paramTheme;
+
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // Ignore storage errors in restricted contexts.
+  }
+
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+    return "light";
+  }
+  return "dark";
+}
+
+function updateThemeButtonLabel() {
+  const btn = document.getElementById("themeToggleBtn");
+  if (!btn) return;
+  const t = I18N[currentLang] || I18N.en;
+  const label = currentTheme === "dark" ? t.themeToLight : t.themeToDark;
+  btn.setAttribute("aria-label", label);
+  btn.setAttribute("title", label);
+  btn.setAttribute("aria-pressed", String(currentTheme === "light"));
+}
+
+function setTheme(mode, persist = true) {
+  if (mode !== "light" && mode !== "dark") return;
+  currentTheme = mode;
+  document.documentElement.setAttribute("data-cf-mode", mode);
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, mode);
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+  updateThemeButtonLabel();
 }
 
 function compareSemverDesc(a, b) {
@@ -158,6 +210,8 @@ function applyTranslations() {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+
+  updateThemeButtonLabel();
 }
 
 function createEl(tag, className, text) {
@@ -240,20 +294,20 @@ function renderPackages() {
     const links = createEl("div", "package-links");
 
     const githubUrl = (latest.author && latest.author.url) || GITHUB_PACKAGE_URL;
-    const githubLink = createEl("a", "btn btn-secondary btn-sm", t.btnGithub);
+    const githubLink = createEl("a", "cf-btn cf-btn-secondary cf-btn-sm", t.btnGithub);
     githubLink.href = githubUrl;
     githubLink.target = "_blank";
     githubLink.rel = "noopener noreferrer";
     links.appendChild(githubLink);
 
-    const boothLink = createEl("a", "btn btn-secondary btn-sm", t.btnBooth);
+    const boothLink = createEl("a", "cf-btn cf-btn-secondary cf-btn-sm", t.btnBooth);
     boothLink.href = BOOTH_ITEM_URL;
     boothLink.target = "_blank";
     boothLink.rel = "noopener noreferrer";
     links.appendChild(boothLink);
 
     if (latest.url) {
-      const zipLink = createEl("a", "btn btn-secondary btn-sm", t.btnDownload);
+      const zipLink = createEl("a", "cf-btn cf-btn-secondary cf-btn-sm", t.btnDownload);
       zipLink.href = latest.url;
       zipLink.target = "_blank";
       zipLink.rel = "noopener noreferrer";
@@ -320,13 +374,22 @@ async function loadListing() {
 }
 
 function init() {
+  currentTheme = detectInitialTheme();
   currentLang = detectInitialLang();
+  setTheme(currentTheme, false);
   applyTranslations();
 
   const vccBtn = document.getElementById("vccAddRepoButton");
   vccBtn.href = `vcc://vpm/addRepo?url=${encodeURIComponent(LISTING_URL)}`;
 
   document.getElementById("vccUrlFieldCopy").addEventListener("click", copyRepoUrl);
+
+  const themeBtn = document.getElementById("themeToggleBtn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      setTheme(currentTheme === "dark" ? "light" : "dark", true);
+    });
+  }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
