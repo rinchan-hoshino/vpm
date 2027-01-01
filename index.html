@@ -24,11 +24,12 @@
       document.documentElement.setAttribute("data-cf-mode", mode);
     })();
   </script>
+  <link rel="stylesheet" href="./catfood.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="klab-header">
-    <div class="container klab-header-inner">
+    <div class="klab-header-inner">
       <a href="./" class="klab-wordmark" aria-label="K-Lab VPM">
         <svg class="klab-mark" viewBox="0 0 90 100" width="22" height="24" aria-hidden="true">
           <path d="M0 0v100q30-40 86.6-50z" fill="#2563EB" />
@@ -72,10 +73,71 @@
           </svg>
         </button>
 
-        <div class="cf-segmented lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
-          <button type="button" class="lang-btn" data-lang="en">English</button>
-          <button type="button" class="lang-btn" data-lang="zh">简体中文</button>
+        <div class="klab-lang-wrap" data-klab-lang-wrap>
+          <button
+            id="klab-lang-btn"
+            type="button"
+            class="klab-lang-switch"
+            aria-expanded="false"
+            aria-haspopup="menu"
+            aria-controls="klab-lang-pop"
+            aria-label="言語を切り替え"
+            data-cf-action
+            data-klab-lang-trigger
+          >
+            <span id="langTriggerLabel" data-klab-lang-label>日本語</span>
+            <svg
+              class="klab-chevron klab-lang-caret"
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              aria-hidden="true"
+            >
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+          </button>
+          <div
+            id="klab-lang-pop"
+            class="cf-popover klab-lang-pop"
+            role="menu"
+            aria-label="Language switcher"
+            hidden
+            data-klab-lang-menu
+          >
+            <button
+              type="button"
+              class="cf-menu-item lang-btn"
+              role="menuitemradio"
+              aria-checked="true"
+              lang="ja"
+              data-lang="ja"
+              data-cf-action
+            >
+              <span>日本語</span>
+            </button>
+            <button
+              type="button"
+              class="cf-menu-item lang-btn"
+              role="menuitemradio"
+              aria-checked="false"
+              lang="en"
+              data-lang="en"
+              data-cf-action
+            >
+              <span>English</span>
+            </button>
+            <button
+              type="button"
+              class="cf-menu-item lang-btn"
+              role="menuitemradio"
+              aria-checked="false"
+              lang="zh-CN"
+              data-lang="zh"
+              data-cf-action
+            >
+              <span>简体中文</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -104,7 +166,7 @@
         <div class="url-copy-group">
           <input
             id="vccUrlField"
-            class="url-input"
+            class="cf-input url-input"
             type="text"
             readonly
             value="https://vpm.k-neco.com/index.json"
@@ -127,20 +189,20 @@
         <span id="packageCount" class="count-label" hidden></span>
       </div>
 
-      <div id="packageList" class="package-list" aria-live="polite">
+      <div id="packageList" class="cf-panel package-list" aria-live="polite">
         <div class="state-card" id="loadingState" data-i18n="loadingPackages">パッケージ一覧を読み込み中...</div>
       </div>
     </section>
   </main>
 
-  <footer class="klab-footer">
-    <div class="container footer-inner">
+  <footer class="klab-footer vpm-footer">
+    <div class="klab-footer-inner vpm-footer-inner">
       <div class="footer-brand">
         <svg class="klab-footer-logo" viewBox="0 0 90 100" width="19" height="21" aria-hidden="true">
-          <path class="klab-footer-logo-body" d="M0 0v100q30-40 86.6-50z" />
+          <path d="M0 0v100q30-40 86.6-50z" fill="#2563EB" />
           <path
-            class="klab-footer-logo-cutout"
             transform="translate(-2.56 -0.74) rotate(-120 31 50)"
+            fill="#FFFFFF"
             d="M21 36h8v4h4v4h4v4h4v4h-4v4h-4v4h-4v4h-8v-4h4v-4h4v-4h4v-4h-4v-4h-4v-4h-4z"
           />
         </svg>

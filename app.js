@@ -16,6 +16,8 @@ const I18N = {
     emptyPackages: "公開中のパッケージはありません。",
     themeToLight: "ライトテーマに切り替え",
     themeToDark: "ダークテーマに切り替え",
+    langLabel: "日本語",
+    langSwitchAria: "言語を切り替え",
   },
   en: {
     pageTitle: "K-Lab VPM — VRChat Avatar Editor Tools",
@@ -29,6 +31,8 @@ const I18N = {
     emptyPackages: "No packages published yet.",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
+    langLabel: "English",
+    langSwitchAria: "Switch language",
   },
   zh: {
     pageTitle: "K-Lab VPM — VRChat 模型编辑器工具源",
@@ -42,6 +46,8 @@ const I18N = {
     emptyPackages: "暂无已发布的工具包。",
     themeToLight: "切换为浅色主题",
     themeToDark: "切换为深色主题",
+    langLabel: "简体中文",
+    langSwitchAria: "切换语言",
   },
 };
 
@@ -218,10 +224,20 @@ function applyTranslations() {
     }
   });
 
+  const triggerLabel = document.getElementById("langTriggerLabel");
+  if (triggerLabel && t.langLabel) {
+    triggerLabel.textContent = t.langLabel;
+  }
+
+  const triggerBtn = document.getElementById("klab-lang-btn");
+  if (triggerBtn && t.langSwitchAria) {
+    triggerBtn.setAttribute("aria-label", t.langSwitchAria);
+  }
+
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     const active = btn.dataset.lang === currentLang;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-checked", String(active));
   });
 
   updateThemeButtonLabel();
@@ -406,8 +422,42 @@ function init() {
     });
   }
 
+  const langWrap = document.querySelector("[data-klab-lang-wrap]");
+  const langTrigger = document.getElementById("klab-lang-btn");
+  const langMenu = document.getElementById("klab-lang-pop");
+
+  function setLangMenuOpen(open) {
+    if (!langTrigger || !langMenu) return;
+    langTrigger.setAttribute("aria-expanded", String(open));
+    langMenu.hidden = !open;
+  }
+
+  if (langTrigger && langMenu) {
+    langTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = langTrigger.getAttribute("aria-expanded") === "true";
+      setLangMenuOpen(!isOpen);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (langWrap && !langWrap.contains(e.target)) {
+        setLangMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && langTrigger.getAttribute("aria-expanded") === "true") {
+        setLangMenuOpen(false);
+        langTrigger.focus();
+      }
+    });
+  }
+
   document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    btn.addEventListener("click", () => {
+      setLanguage(btn.dataset.lang);
+      setLangMenuOpen(false);
+    });
   });
 
   loadListing();
