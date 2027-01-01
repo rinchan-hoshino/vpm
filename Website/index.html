@@ -24,6 +24,7 @@
       document.documentElement.setAttribute("data-cf-mode", mode);
     })();
   </script>
+  <link rel="stylesheet" href="./catfood.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -104,7 +105,7 @@
         <div class="url-copy-group">
           <input
             id="vccUrlField"
-            class="url-input"
+            class="cf-input url-input"
             type="text"
             readonly
             value="https://vpm.k-neco.com/index.json"
@@ -127,7 +128,7 @@
         <span id="packageCount" class="count-label" hidden></span>
       </div>
 
-      <div id="packageList" class="package-list" aria-live="polite">
+      <div id="packageList" class="cf-panel package-list" aria-live="polite">
         <div class="state-card" id="loadingState" data-i18n="loadingPackages">パッケージ一覧を読み込み中...</div>
       </div>
     </section>
