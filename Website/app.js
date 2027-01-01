@@ -1,99 +1,59 @@
 const LISTING_URL = "https://vpm.k-neco.com/index.json";
-const BOOTH_ITEM_URL = "https://the-cattail.booth.pm/items/8783972";
-const GITHUB_PACKAGE_URL = "https://github.com/rinchan-hoshino/afk-motion-patcher";
+const LISTING_ORIGIN = "https://vpm.k-neco.com/";
 const LANG_STORAGE_KEY = "k-neco-vpm-lang";
 const THEME_STORAGE_KEY = "k-neco-vpm-theme";
 
 const I18N = {
   ja: {
-    pageTitle: "THE_cattail VPM — VRChat パッケージリポジトリ",
-    heroBadge: "VRChat Creator Companion · 公式 VPM リポジトリ",
-    heroTitle: "THE_cattail VPM",
-    heroSubtitle: "VRChat向け汎用エディターツールを配信する公式VPMリポジトリです。",
-    addToVcc: "VCC に追加",
-    copyUrl: "URLをコピー",
+    pageTitle: "K-Lab VPM — VRChat アバター向けエディター拡張リポジトリ",
+    heroSubtitle: "VRChat アバター向けエディター拡張リポジトリ（VCC / ALCOM 対応）",
+    addToVcc: "Add to VCC / ALCOM",
+    copyUrl: "Copy URL",
     copied: "コピーしました",
-    repoHint: "VRChat Creator Companion (VCC) および ALCOM に対応しています。",
-    packagesHeading: "収録パッケージ",
+    packagesHeading: "パッケージ",
     loadingPackages: "パッケージ一覧を読み込み中...",
     loadError: "index.json の読み込みに失敗しました。再読み込みをお試しください。",
     emptyPackages: "公開中のパッケージはありません。",
-    guideHeading: "導入手順",
-    step1Title: "リポジトリを追加",
-    step1Desc: "「VCC に追加」をクリックするか、URLをコピーして VCC / ALCOM に登録します。",
-    step2Title: "追加を承認",
-    step2Desc: "VCCの確認画面でリポジトリ情報を確認し、「I Understand」をクリックします。",
-    step3Title: "プロジェクトへ導入",
-    step3Desc: "対象プロジェクトの「Manage Project」から必要なツールを追加して完了です。",
-    btnGithub: "GitHub ソース",
-    btnBooth: "BOOTH ページ",
-    btnDownload: ".zip をダウンロード",
     themeToLight: "ライトテーマに切り替え",
     themeToDark: "ダークテーマに切り替え",
-    pkgDescOverride: {
-      "com.the-cattail.afk-motion-patcher":
-        "GoGoLoco や既存ダンスを壊さず、別アバターの AFK モーション（導入・待機・復帰）を非破壊で移植・微調整できる NDMF エディター拡張です。",
-    },
   },
   en: {
-    pageTitle: "THE_cattail VPM — VRChat Package Repository",
-    heroBadge: "VRChat Creator Companion · Official VPM Repository",
-    heroTitle: "THE_cattail VPM",
-    heroSubtitle: "Official VPM repository for general-purpose VRChat editor tools by THE_cattail.",
-    addToVcc: "Add to VCC",
+    pageTitle: "K-Lab VPM — VRChat Avatar Editor Tools",
+    heroSubtitle: "VPM package repository for VRChat avatar editor tools (VCC & ALCOM)",
+    addToVcc: "Add to VCC / ALCOM",
     copyUrl: "Copy URL",
-    copied: "Copied!",
-    repoHint: "Compatible with VRChat Creator Companion (VCC) and ALCOM.",
+    copied: "Copied",
     packagesHeading: "Packages",
     loadingPackages: "Loading packages...",
     loadError: "Failed to load index.json. Please refresh the page.",
     emptyPackages: "No packages published yet.",
-    guideHeading: "Quick Setup",
-    step1Title: "Add Repository",
-    step1Desc: "Click \"Add to VCC\" or copy the repository URL into VCC / ALCOM.",
-    step2Title: "Confirm Source",
-    step2Desc: "Review the repository details in VCC and click \"I Understand\".",
-    step3Title: "Install to Project",
-    step3Desc: "Open \"Manage Project\" in VCC / ALCOM and add the package.",
-    btnGithub: "GitHub Source",
-    btnBooth: "BOOTH Page",
-    btnDownload: "Download .zip",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
-    pkgDescOverride: {
-      "com.the-cattail.afk-motion-patcher":
-        "Port another VRChat avatar's AFK pose (Intro / Loop / Outro) onto your avatar non-destructively via NDMF without breaking GoGoLoco or existing Action layers.",
-    },
   },
   zh: {
-    pageTitle: "THE_cattail VPM — VRChat 官方软件源",
-    heroBadge: "VRChat Creator Companion · 官方 VPM 软件源",
-    heroTitle: "THE_cattail VPM",
-    heroSubtitle: "THE_cattail 官方 VPM 软件源，提供通用 VRChat 编辑器工具包。",
-    addToVcc: "添加到 VCC",
-    copyUrl: "复制源地址",
+    pageTitle: "K-Lab VPM — VRChat 模型编辑器工具源",
+    heroSubtitle: "VRChat 模型编辑器工具源（支持 VCC 与 ALCOM）",
+    addToVcc: "Add to VCC / ALCOM",
+    copyUrl: "Copy URL",
     copied: "已复制",
-    repoHint: "兼容 VRChat Creator Companion (VCC) 与 ALCOM。",
-    packagesHeading: "收录工具包",
+    packagesHeading: "工具包",
     loadingPackages: "正在加载工具包列表...",
     loadError: "无法读取 index.json，请刷新重试。",
     emptyPackages: "暂无已发布的工具包。",
-    guideHeading: "安装步骤",
-    step1Title: "添加软件源",
-    step1Desc: "点击「添加到 VCC」，或复制源地址手动添加至 VCC / ALCOM。",
-    step2Title: "确认授权",
-    step2Desc: "在弹出的仓库信息确认窗口中点击「I Understand」。",
-    step3Title: "安装到工程",
-    step3Desc: "打开目标工程的「Manage Project」，选择所需工具包安装即可。",
-    btnGithub: "GitHub 源码",
-    btnBooth: "BOOTH 页面",
-    btnDownload: "下载 .zip",
     themeToLight: "切换为浅色主题",
     themeToDark: "切换为深色主题",
-    pkgDescOverride: {
-      "com.the-cattail.afk-motion-patcher":
-        "在不破坏原有 GoGoLoco 与自定义动作的前提下，将其他 VRChat 模型的整套 AFK 待机动作非破坏移植到当前模型，并提供耳尾、宽袖防穿模与实时对比预览调校。",
+  },
+};
+
+const PACKAGE_EXTRAS = {
+  "com.the-cattail.afk-motion-patcher": {
+    descriptions: {
+      ja: "既存の Action レイヤーや表情設定を壊さずに、別アバターの AFK 待機モーションをそのまま移植できる NDMF 非破壊エディター拡張。",
+      en: "Non-destructive NDMF editor tool that transfers AFK idle animations from another avatar while keeping your existing Action layers and expressions intact.",
+      zh: "基于 NDMF 的非破坏编辑器插件，在不改动原有 Action 动作层与表情设置的前提下，将其他模型的 AFK 待机动作迁移到当前模型。",
     },
+    boothUrl: "https://the-cattail.booth.pm/items/8783972",
+    githubUrl: "https://github.com/rinchan-hoshino/afk-motion-patcher",
   },
 };
 
@@ -142,7 +102,7 @@ function detectInitialTheme() {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch {
-    // Ignore storage errors in restricted contexts.
+    // Ignore storage errors.
   }
 
   if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
@@ -193,6 +153,59 @@ function pickLatestVersion(versionsObj) {
   return versionsObj[keys[0]];
 }
 
+function formatDepRange(range) {
+  const trimmed = String(range || "").trim();
+  const match = trimmed.match(/^(>=|>|\^|~)?\s*(\d+\.\d+)(?:\.\d+)?/);
+  if (!match) return trimmed;
+  const op = match[1] || "";
+  return `${op}${match[2]}`;
+}
+
+function resolveIconUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return null;
+  if (rawUrl.startsWith(LISTING_ORIGIN)) {
+    return `./${rawUrl.slice(LISTING_ORIGIN.length)}`;
+  }
+  return rawUrl;
+}
+
+function createEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function createLinkIcon(kind) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  if (kind === "download") {
+    path.setAttribute("d", "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3");
+  } else {
+    path.setAttribute("d", "M7 17L17 7M7 7h10v10");
+  }
+  svg.appendChild(path);
+  return svg;
+}
+
+function createActionLink(label, href, kind) {
+  const link = createEl("a", "pkg-link");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.appendChild(createEl("span", "", label));
+  link.appendChild(createLinkIcon(kind));
+  return link;
+}
+
 function applyTranslations() {
   const t = I18N[currentLang] || I18N.en;
   document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang;
@@ -214,16 +227,9 @@ function applyTranslations() {
   updateThemeButtonLabel();
 }
 
-function createEl(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
-  return el;
-}
-
 function renderPackages() {
   const container = document.getElementById("packageList");
-  const countPill = document.getElementById("packageCount");
+  const countEl = document.getElementById("packageCount");
   const t = I18N[currentLang] || I18N.en;
 
   if (!cachedListing) return;
@@ -232,90 +238,96 @@ function renderPackages() {
   container.innerHTML = "";
 
   if (entries.length === 0) {
-    countPill.hidden = true;
+    countEl.hidden = true;
     container.appendChild(createEl("div", "state-card", t.emptyPackages));
     return;
   }
 
-  countPill.hidden = false;
-  countPill.textContent = String(entries.length);
+  countEl.hidden = false;
+  countEl.textContent = String(entries.length);
 
   for (const [pkgId, pkgData] of entries) {
     const latest = pickLatestVersion(pkgData.versions);
     if (!latest) continue;
 
-    const card = createEl("article", "package-card");
+    const extra = PACKAGE_EXTRAS[pkgId] || null;
+    const iconSrc = resolveIconUrl(latest.iconUrl);
+
+    const card = createEl("article", iconSrc ? "package-card" : "package-card no-icon");
     card.dataset.packageId = pkgId;
 
-    const head = createEl("div", "package-head");
-    const titleWrap = createEl("div");
+    if (iconSrc) {
+      const icon = createEl("img", "package-icon");
+      icon.src = iconSrc;
+      icon.alt = latest.displayName || pkgId;
+      icon.width = 48;
+      icon.height = 48;
+      icon.loading = "lazy";
+      card.appendChild(icon);
+    }
+
+    const body = createEl("div", "package-body");
 
     const titleRow = createEl("div", "package-title-row");
     titleRow.appendChild(createEl("h3", "package-name", latest.displayName || pkgId));
     titleRow.appendChild(createEl("span", "version-label", `v${latest.version}`));
-    if (latest.license) {
-      titleRow.appendChild(createEl("span", "license-label", latest.license));
-    }
-    titleWrap.appendChild(titleRow);
-    titleWrap.appendChild(createEl("div", "package-id", pkgId));
-    head.appendChild(titleWrap);
+    body.appendChild(titleRow);
 
-    if (Array.isArray(latest.keywords) && latest.keywords.length > 0) {
-      const kwRow = createEl("div", "keywords-row");
-      for (const kw of latest.keywords) {
-        kwRow.appendChild(createEl("span", "keyword-tag", kw));
-      }
-      head.appendChild(kwRow);
+    const descText =
+      (extra && extra.descriptions && extra.descriptions[currentLang]) ||
+      latest.description ||
+      "";
+    if (descText) {
+      body.appendChild(createEl("p", "package-desc", descText));
     }
 
-    card.appendChild(head);
-
-    const localizedDesc = (t.pkgDescOverride && t.pkgDescOverride[pkgId]) || latest.description || "";
-    card.appendChild(createEl("p", "package-desc", localizedDesc));
-
-    const depsRow = createEl("div", "deps-row");
+    const metaItems = [];
     if (latest.unity) {
-      const unityBadge = createEl("span", "dep-badge");
-      unityBadge.appendChild(createEl("span", "dep-key", "Unity"));
-      unityBadge.appendChild(createEl("span", "dep-val", latest.unity));
-      depsRow.appendChild(unityBadge);
+      metaItems.push(`Unity ${latest.unity}`);
     }
-
     const vpmDeps = latest.vpmDependencies || {};
     for (const [depId, range] of Object.entries(vpmDeps)) {
-      const badge = createEl("span", "dep-badge");
-      badge.appendChild(createEl("span", "dep-key", DEP_LABELS[depId] || depId));
-      badge.appendChild(createEl("span", "dep-val", range));
-      depsRow.appendChild(badge);
+      const label = DEP_LABELS[depId] || depId;
+      metaItems.push(`${label} ${formatDepRange(range)}`);
     }
-    card.appendChild(depsRow);
+    if (latest.license) {
+      metaItems.push(latest.license);
+    }
 
-    const footer = createEl("div", "package-footer");
-    const links = createEl("div", "package-links");
+    if (metaItems.length > 0) {
+      const metaRow = createEl("div", "package-meta");
+      metaItems.forEach((item, idx) => {
+        if (idx > 0) {
+          metaRow.appendChild(createEl("span", "meta-sep", "·"));
+        }
+        metaRow.appendChild(createEl("span", "", item));
+      });
+      body.appendChild(metaRow);
+    }
 
-    const githubUrl = (latest.author && latest.author.url) || GITHUB_PACKAGE_URL;
-    const githubLink = createEl("a", "cf-btn cf-btn-secondary cf-btn-sm", t.btnGithub);
-    githubLink.href = githubUrl;
-    githubLink.target = "_blank";
-    githubLink.rel = "noopener noreferrer";
-    links.appendChild(githubLink);
+    const linksRow = createEl("div", "package-links");
+    if (extra && extra.boothUrl) {
+      linksRow.appendChild(createActionLink("BOOTH", extra.boothUrl, "external"));
+    }
 
-    const boothLink = createEl("a", "cf-btn cf-btn-secondary cf-btn-sm", t.btnBooth);
-    boothLink.href = BOOTH_ITEM_URL;
-    boothLink.target = "_blank";
-    boothLink.rel = "noopener noreferrer";
-    links.appendChild(boothLink);
+    const githubUrl =
+      (extra && extra.githubUrl) ||
+      (latest.author && latest.author.url) ||
+      latest.documentationUrl ||
+      null;
+    if (githubUrl) {
+      linksRow.appendChild(createActionLink("GitHub", githubUrl, "external"));
+    }
 
     if (latest.url) {
-      const zipLink = createEl("a", "cf-btn cf-btn-secondary cf-btn-sm", t.btnDownload);
-      zipLink.href = latest.url;
-      zipLink.target = "_blank";
-      zipLink.rel = "noopener noreferrer";
-      links.appendChild(zipLink);
+      linksRow.appendChild(createActionLink("ZIP", latest.url, "download"));
     }
 
-    footer.appendChild(links);
-    card.appendChild(footer);
+    if (linksRow.childElementCount > 0) {
+      body.appendChild(linksRow);
+    }
+
+    card.appendChild(body);
     container.appendChild(card);
   }
 }
@@ -381,6 +393,9 @@ function init() {
 
   const vccBtn = document.getElementById("vccAddRepoButton");
   vccBtn.href = `vcc://vpm/addRepo?url=${encodeURIComponent(LISTING_URL)}`;
+
+  const urlField = document.getElementById("vccUrlField");
+  urlField.addEventListener("focus", () => urlField.select());
 
   document.getElementById("vccUrlFieldCopy").addEventListener("click", copyRepoUrl);
 

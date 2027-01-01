@@ -1,6 +1,6 @@
 {
-  "name": "THE_cattail",
-  "author": "THE_cattail",
+  "name": "K-Lab VPM",
+  "author": "K-Lab",
   "url": "https://vpm.k-neco.com/index.json",
   "id": "com.the-cattail.vpm",
   "packages": {
@@ -11,10 +11,9 @@
           "displayName": "AFK Motion Patcher",
           "version": "2.0.3",
           "unity": "2022.3",
-          "description": "Port another VRChat avatar's AFK pose (Intro / Loop / Outro) onto your avatar non-destructively via NDMF without breaking GoGoLoco or existing Action layers.",
+          "description": "Non-destructive NDMF editor tool that transfers AFK idle animations from another avatar without disturbing existing Action layers or expressions.",
           "author": {
-            "name": "THE_cattail",
-            "email": "THE_cattail@k-neco.com",
+            "name": "K-Lab",
             "url": "https://github.com/rinchan-hoshino/afk-motion-patcher"
           },
           "url": "https://github.com/rinchan-hoshino/afk-motion-patcher/releases/download/v2.0.3/com.the-cattail.afk-motion-patcher-2.0.3.zip",

@@ -1,13 +1,12 @@
 {
-  "name": "THE_cattail",
+  "name": "K-Lab VPM",
   "id": "com.the-cattail.vpm",
   "url": "https://vpm.k-neco.com/index.json",
   "author": {
-    "email": "THE_cattail@k-neco.com",
-    "name": "THE_cattail",
-    "url": "https://github.com/rinchan-hoshino/afk-motion-patcher"
+    "name": "K-Lab",
+    "url": "https://vpm.k-neco.com/"
   },
-  "description": "VRChat Creator Companion packages by THE_cattail",
+  "description": "VPM package repository for VRChat avatar editor tools (VCC & ALCOM)",
   "infoLink": {
     "url": "https://github.com/rinchan-hoshino/vpm",
     "text": "View on GitHub"

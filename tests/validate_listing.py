@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate VPM listing metadata, static website files, and optional release archives."""
+"""Validate K-Lab VPM listing metadata, static website files, and optional release archives."""
 
 from __future__ import annotations
 
@@ -22,10 +22,15 @@ LISTING_REPO_URL = "https://github.com/rinchan-hoshino/vpm"
 PACKAGE_REPO_URL = "https://github.com/rinchan-hoshino/afk-motion-patcher"
 BOOTH_URL = "https://the-cattail.booth.pm/items/8783972"
 PACKAGE_ID = "com.the-cattail.afk-motion-patcher"
+EXPECTED_VERSION = "2.0.3"
+EXPECTED_SHA256 = "c9adada5c9ff6a265419635a248f50c2ce096d4fddb4202c7b28c13ae4640012"
+EXPECTED_VCC_LINK = "vcc://vpm/addRepo?url=https%3A%2F%2Fvpm.k-neco.com%2Findex.json"
 
 FORBIDDEN_STRINGS = (
     "k-neco-" + "lab",
     "https://k-neco.com" + "/vpm",
+    "THE_" + "cattail",
+    "GoGo" + "Loco",
 )
 
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -60,7 +65,7 @@ def verify_remote_archive(version_entry: dict, local_zip: str | None) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate K-NECO VPM listing.")
+    parser = argparse.ArgumentParser(description="Validate K-Lab VPM listing.")
     parser.add_argument(
         "--verify-remote",
         action="store_true",
@@ -75,54 +80,59 @@ def main() -> None:
     styles = (WEBSITE / "styles.css").read_text(encoding="utf-8")
 
     assert (WEBSITE / "CNAME").read_text(encoding="utf-8").strip() == "vpm.k-neco.com"
+    assert (WEBSITE / "icons" / "afk-motion-patcher.png").is_file(), "Package icon missing"
 
     # source.json checks
     assert source["url"] == LISTING_URL
-    assert source["name"] == "THE_cattail"
-    assert source["id"] == "com.the-cattail.vpm"
-    assert source["author"]["name"] == "THE_cattail"
-    assert source["author"]["url"] == PACKAGE_REPO_URL
+    assert source["name"] == "K-Lab VPM"
+    assert source["author"]["name"] == "K-Lab"
+    assert "email" not in source["author"]
     assert source["infoLink"]["url"] == LISTING_REPO_URL
     assert source["githubRepos"] == ["rinchan-hoshino/afk-motion-patcher"]
 
     # Website/index.json checks
     assert listing["url"] == LISTING_URL
-    assert listing["name"] == "THE_cattail"
-    assert listing["author"] == "THE_cattail"
-    assert listing["id"] == "com.the-cattail.vpm"
+    assert listing["name"] == "K-Lab VPM"
+    assert listing["author"] == "K-Lab"
     assert set(listing["packages"]) == {PACKAGE_ID}
 
     versions = listing["packages"][PACKAGE_ID]["versions"]
-    assert len(versions) >= 1, "At least one package version must be present"
+    assert list(versions.keys()) == [EXPECTED_VERSION], f"Expected {EXPECTED_VERSION}, got {list(versions.keys())}"
     for ver_key, pkg in versions.items():
         assert pkg["name"] == PACKAGE_ID
         assert pkg["version"] == ver_key
         assert pkg["repo"] == LISTING_URL
-        assert pkg["author"]["name"] == "THE_cattail"
+        assert pkg["author"]["name"] == "K-Lab"
+        assert "email" not in pkg["author"]
+        assert pkg["zipSHA256"] == EXPECTED_SHA256
         assert_https_url(f"{ver_key}.url", pkg.get("url"))
         assert_https_url(f"{ver_key}.author.url", pkg["author"].get("url"))
-        for opt_field in ("documentationUrl", "changelogUrl", "licensesUrl"):
+        for opt_field in ("documentationUrl", "changelogUrl", "licensesUrl", "iconUrl"):
             if opt_field in pkg and pkg[opt_field] is not None:
                 assert_https_url(f"{ver_key}.{opt_field}", pkg[opt_field])
         assert SHA256_RE.match(pkg.get("zipSHA256", "")), f"Invalid zipSHA256 in {ver_key}"
 
     # Static frontend checks
-    assert "vcc://vpm/addRepo?url=https%3A%2F%2Fvpm.k-neco.com%2Findex.json" in html
+    assert EXPECTED_VCC_LINK in html
     assert LISTING_URL in html
-    assert LISTING_REPO_URL in html
-    assert BOOTH_URL in html
+    assert "K-Lab VPM" in html
+    assert "K-Lab · vpm.k-neco.com" in html
     assert 'data-lang="ja"' in html
     assert 'data-lang="en"' in html
     assert 'data-lang="zh"' in html
+    assert "steps-grid" not in html
+    assert BOOTH_URL not in html, "BOOTH URL must not be hardcoded in index.html"
     assert "@fluentui/web-components" not in html
 
     assert 'fetch("./index.json"' in app
     assert LISTING_URL in app
+    assert "PACKAGE_EXTRAS" in app
+    assert "BOOTH_ITEM_URL" not in app, "Global BOOTH_ITEM_URL must not exist"
     assert PACKAGE_REPO_URL in app
     assert BOOTH_URL in app
     assert "@media (max-width: 720px)" in styles
 
-    # Forbidden legacy references check across repository
+    # Forbidden legacy / personal ID / third-party brand references check across repository
     for path in ROOT.rglob("*"):
         if path.is_file() and ".git" not in path.parts:
             try:
@@ -130,7 +140,7 @@ def main() -> None:
             except UnicodeDecodeError:
                 continue
             for forbidden in FORBIDDEN_STRINGS:
-                assert forbidden not in text, f"Deprecated reference {forbidden!r} found in {path}"
+                assert forbidden not in text, f"Forbidden reference {forbidden!r} found in {path}"
 
     # Optional release archive verification
     local_zip = os.environ.get("VPM_PACKAGE_FILE")

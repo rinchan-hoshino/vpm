@@ -1,10 +1,10 @@
-# THE_cattail VPM
+# K-Lab VPM
 
-Official VRChat Package Manager (VPM) repository for general-purpose VRChat editor tools by **THE_cattail**.
+VPM package repository for VRChat avatar editor tools (**VCC** & **ALCOM**).
 
 - **Web Portal**: <https://vpm.k-neco.com/>
 - **Repository JSON**: <https://vpm.k-neco.com/index.json>
-- **One-Click Add to VCC**: `vcc://vpm/addRepo?url=https%3A%2F%2Fvpm.k-neco.com%2Findex.json`
+- **One-Click Add**: `vcc://vpm/addRepo?url=https%3A%2F%2Fvpm.k-neco.com%2Findex.json`
 
 ## Included Packages
 
@@ -12,7 +12,7 @@ Official VRChat Package Manager (VPM) repository for general-purpose VRChat edit
 | --- | --- | --- | --- |
 | `com.the-cattail.afk-motion-patcher` | AFK Motion Patcher | [GitHub](https://github.com/rinchan-hoshino/afk-motion-patcher) | [BOOTH](https://the-cattail.booth.pm/items/8783972) |
 
-> Character-specific preset packages are distributed separately and are intentionally not listed on `vpm.k-neco.com`.
+> Package IDs (`com.the-cattail.afk-motion-patcher`) are kept immutable to preserve upgrade compatibility for existing VCC / ALCOM users.
 
 ## Updating `Website/index.json`
 
@@ -27,13 +27,13 @@ python3 scripts/update-index.py \
 
 ## Validation
 
-Run the listing gate locally before committing:
+Run the verification suite locally before committing:
 
 ```bash
-python3 tests/validate_listing.py
+bash scripts/verify.sh
 ```
 
-Pass `--verify-remote` (or set `VPM_VERIFY_REMOTE=1`) to also download the release `.zip` and verify its SHA-256 against `Website/index.json`.
+Pass `--verify-remote` to `tests/validate_listing.py` (or set `VPM_VERIFY_REMOTE=1`) to also download the release `.zip` and verify its SHA-256 against `Website/index.json`.
 
 ## Local Preview
 
