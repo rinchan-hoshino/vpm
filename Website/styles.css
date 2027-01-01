@@ -1040,37 +1040,89 @@
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
+    .klab-header {
+      height: auto;
+      background: #07101e;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    :root[data-cf-mode="light"] .klab-header {
+      background: #f7fbff;
+    }
+
     .klab-header-inner {
-      gap: 8px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      column-gap: 8px;
+      row-gap: 10px;
+      padding-block: 10px;
     }
 
     .klab-wordmark {
-      gap: 7px;
-    }
-
-    .klab-mark {
-      width: 19px;
-      height: 21px;
-    }
-
-    .klab-wordmark-text {
-      font-size: 14px;
-    }
-
-    .klab-product {
-      font-size: 12.5px;
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
     }
 
     .klab-header-controls {
-      gap: 6px;
+      display: contents;
     }
 
-    .cf-segmented button {
-      padding: 0 7px;
+    .klab-theme-toggle {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .klab-icon-link {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .cf-segmented.lang-switch {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      width: 100%;
+    }
+
+    .cf-segmented.lang-switch button {
+      width: 100%;
+      min-width: 0;
+      padding: 0 8px;
+      font-size: 12.5px;
+    }
+
+    .url-copy-group {
+      flex-direction: column;
+      flex-basis: 100%;
+      width: 100%;
+    }
+
+    .url-input {
+      flex: none;
+      width: 100%;
       font-size: 12px;
+      border: 1px solid var(--cf-line-default);
+      border-bottom: 0;
+      border-radius: var(--cf-radius-md) var(--cf-radius-md) 0 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
+    .url-copy-group .cf-btn {
+      width: 100%;
+      border-radius: 0 0 var(--cf-radius-md) var(--cf-radius-md);
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 480px) {
     .repo-card {
       padding: 16px;
     }
@@ -1078,10 +1130,6 @@
     .package-card,
     .step-card {
       padding: 16px;
-    }
-
-    .url-copy-group {
-      flex-basis: 100%;
     }
   }
 }
