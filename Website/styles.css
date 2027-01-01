@@ -4,7 +4,7 @@
    ============================================================================ */
 
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -16,14 +16,14 @@ body {
   padding-inline: 24px;
 }
 
-/* Header container alignment */
-.klab-header-inner {
-  padding-inline: 24px;
-}
-
+/* Header controls: standalone page has no nav links before controls */
 .klab-header-controls {
   padding-left: 0;
   border-left: 0;
+}
+
+.klab-lang-pop {
+  padding-block: 4px;
 }
 
 /* Main content */
@@ -268,8 +268,15 @@ body {
   opacity: 0.85;
 }
 
-/* Footer alignment */
-.footer-inner {
+/* Compact single-row footer aligned with wide family shell */
+.klab-footer.vpm-footer {
+  padding: 0;
+  background: transparent;
+  border-top: 1px solid var(--cf-line-subtle);
+  box-shadow: none;
+}
+
+.vpm-footer-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -285,6 +292,15 @@ body {
 .footer-brand-text {
   font-size: 13px;
   color: var(--cf-shell-muted);
+}
+
+/* Keep theme & language controls visible on narrow screens (no separate mobile drawer on VPM) */
+@media (max-width: 860px) {
+  .klab-lang-wrap,
+  .klab-lang-switch,
+  .klab-theme-toggle {
+    display: inline-flex;
+  }
 }
 
 /* Responsive */
@@ -304,19 +320,6 @@ body {
 }
 
 @media (max-width: 640px) {
-  .klab-header {
-    height: auto;
-  }
-
-  .klab-header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 8px;
-    row-gap: 8px;
-    padding-block: 8px;
-  }
-
   .main-content {
     padding-top: 20px;
     padding-bottom: 24px;
@@ -331,39 +334,8 @@ body {
     margin-top: 24px;
   }
 
-  .footer-inner {
+  .vpm-footer-inner {
     padding-block: 14px;
-  }
-
-  .klab-wordmark {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-  }
-
-  .klab-header-controls {
-    display: contents;
-  }
-
-  .klab-theme-toggle {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .cf-segmented.lang-switch {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    width: 100%;
-  }
-
-  .cf-segmented.lang-switch button {
-    width: 100%;
-    min-width: 0;
-    padding: 0 8px;
-    font-size: 13px;
   }
 
   .url-copy-group {
