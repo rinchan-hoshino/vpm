@@ -1,3 +1,5 @@
+import { initCatfoodInteraction } from "./catfood-interaction.js";
+
 const LISTING_URL = "https://vpm.k-neco.com/index.json";
 const LISTING_ORIGIN = "https://vpm.k-neco.com/";
 const LANG_STORAGE_KEY = "k-neco-vpm-lang";
@@ -207,6 +209,7 @@ function createActionLink(label, href, kind) {
   link.href = href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
+  link.setAttribute("data-cf-action", "");
   link.appendChild(createEl("span", "", label));
   link.appendChild(createLinkIcon(kind));
   return link;
@@ -346,6 +349,8 @@ function renderPackages() {
     card.appendChild(body);
     container.appendChild(card);
   }
+
+  initCatfoodInteraction(container);
 }
 
 function setLanguage(lang) {
@@ -460,6 +465,7 @@ function init() {
     });
   });
 
+  initCatfoodInteraction();
   loadListing();
 }
 

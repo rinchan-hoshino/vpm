@@ -256,7 +256,8 @@ body {
   background: var(--cf-bg-hover);
 }
 
-.pkg-link:active {
+.pkg-link:active,
+.pkg-link[data-cf-pressed="true"] {
   background: var(--cf-bg-active);
   transition-duration: var(--cf-motion-press);
   transition-timing-function: var(--cf-motion-press-ease);
