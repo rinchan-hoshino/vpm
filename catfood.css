@@ -1080,9 +1080,9 @@
   .cf-segmented button:hover:not(:disabled),
   .cf-segmented button[data-cf-state='hover'] {
     color: var(--cf-fg-primary);
-    background: var(--cf-bg-hover);
+    background: var(--cf-seg-hover-bg, var(--cf-bg-hover));
     border: 0;
-    box-shadow: none;
+    box-shadow: inset 0 1px 0 var(--cf-seg-hover-highlight, transparent);
   }
 
   .cf-segmented button[aria-selected='true'],
@@ -1114,7 +1114,7 @@
   .cf-segmented button[data-cf-pressed='true']:not(:disabled),
   .cf-segmented button[data-cf-state='pressed']:not(:disabled),
   .cf-segmented button:active:not(:disabled) {
-    background: var(--cf-bg-active);
+    background: var(--cf-seg-active-bg, var(--cf-bg-active));
     border: 0;
     box-shadow: none;
     transform: var(--cf-press-transform);
@@ -2221,6 +2221,9 @@
     --cf-bg-input: #09111e;
     --cf-bg-hover: rgba(56, 189, 248, 0.1);
     --cf-bg-active: rgba(37, 99, 235, 0.22);
+    --cf-seg-hover-bg: rgba(56, 189, 248, 0.1);
+    --cf-seg-hover-highlight: rgba(0, 0, 0, 0);
+    --cf-seg-active-bg: rgba(37, 99, 235, 0.22);
     --cf-glass-canvas: rgba(7, 16, 31, 0.64);
     --cf-glass-panel: rgba(12, 22, 40, 0.74);
     --cf-glass-elevated: rgba(19, 34, 58, 0.84);
@@ -2314,6 +2317,9 @@
     --cf-bg-input: #ffffff;
     --cf-bg-hover: rgba(37, 99, 235, 0.06);
     --cf-bg-active: rgba(37, 99, 235, 0.12);
+    --cf-seg-hover-bg: rgba(255, 255, 255, 0.76);
+    --cf-seg-hover-highlight: rgba(255, 255, 255, 0.92);
+    --cf-seg-active-bg: rgba(15, 23, 42, 0.13);
     --cf-glass-canvas: rgba(243, 248, 255, 0.64);
     --cf-glass-panel: rgba(255, 255, 255, 0.78);
     --cf-glass-elevated: rgba(255, 255, 255, 0.88);
@@ -2333,10 +2339,10 @@
     --cf-highlight-hover: rgba(255, 255, 255, 0.96);
     --cf-highlight-pressed: rgba(255, 255, 255, 0.25);
     --cf-accent-highlight: rgba(255, 255, 255, 0.28);
-    --cf-accent-highlight-hover: rgba(255, 255, 255, 0.38);
+    --cf-accent-highlight-hover: rgba(255, 255, 255, 0.46);
     --cf-accent-highlight-pressed: rgba(255, 255, 255, 0.14);
     --cf-accent: #2563eb;
-    --cf-accent-hover: #1d4ed8;
+    --cf-accent-hover: #2d6cf0;
     --cf-accent-active: #163fb3;
     --cf-accent-ink: #1d4ed8;
     --cf-accent-ink-hover: #163fb3;
